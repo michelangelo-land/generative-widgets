@@ -40,7 +40,7 @@ Run the validator:
 node tools/validate.mjs examples/*.json
 ```
 
-Status: **v0 draft**. The reference renderer is being built in Michelangelo Land's `expo-widgets` target, where the widget component is serialized and evaluated inside the extension and props are pushed from the app with `updateSnapshot`.
+Status: **v0 draft**. The reference renderer will be built in Michelangelo Land's `expo-widgets` target, where the widget component is serialized and evaluated inside the extension and props are pushed from the app with `updateSnapshot`.
 
 ## Non-goals
 
