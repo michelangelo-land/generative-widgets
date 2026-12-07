@@ -40,6 +40,7 @@ Notes from the reference implementation shipping in Michelangelo Land. They desc
 - **The layout is serialized, not compiled per spec.** A fixed primitive library is what makes the spec safe and the extension small. The spec chooses and fills primitives; it cannot draw arbitrary UI.
 - **Families decide what fits, not the spec.** The renderer drops blocks from the end until they fit, so the same spec can serve `systemSmall`, `systemMedium` and the accessory families.
 - **Text must stay plain.** No HTML, no Markdown, no remote images: the extension has no WebView and the spec is data.
+- **Images need an absolute URI.** The extension cannot resolve the app-group container from a filename; the app writes the file and puts its `file://` URI in the spec.
 - **Colors come from the app.** The prototype uses the app's `#0A0A0A` background and `#256BC0` accent. `#111114` is the brand canvas for public branded material, not for a widget sitting next to a `#0A0A0A` app: the seam is visible.
 
 ## Colors

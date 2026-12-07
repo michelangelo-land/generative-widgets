@@ -88,14 +88,13 @@ The allowlist is shipped with the renderer, not with the spec. An icon outside t
 ### `image`
 
 ```json
-{ "type": "image", "source": "app-group", "path": "today.png", "height": 64 }
+{ "type": "image", "uri": "file:///.../spark.png", "height": 64 }
 ```
 
-- `source`: `app-group` only (v0). Remote images are not allowed.
-- `path`: a filename inside the app-group widget directory, no traversal.
+- `uri`: an absolute `file://` URI inside the app group (required).
 - `height`: 24–120 points.
 
-The app writes the file; the widget only reads it.
+Remote images are not allowed: `http(s)` URIs are rejected. The app writes the file and puts its absolute URI in the spec; the extension only reads it. The URI is absolute because the widget extension cannot resolve the app-group container from a filename alone.
 
 ### `divider`
 

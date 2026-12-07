@@ -98,12 +98,11 @@
     },
     "image": {
       "type": "object",
-      "required": ["type", "source", "path"],
+      "required": ["type", "uri"],
       "additionalProperties": false,
       "properties": {
         "type": { "const": "image" },
-        "source": { "const": "app-group" },
-        "path": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+        "uri": { "type": "string", "pattern": "^file://" },
         "height": { "type": "integer", "minimum": 24, "maximum": 120 }
       }
     },

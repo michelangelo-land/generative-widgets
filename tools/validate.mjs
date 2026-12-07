@@ -90,11 +90,8 @@ function checkBlock(block, index, errors, warnings) {
       block.icons.forEach((icon, i) => plain(icon, `${at}.icons[${i}]`, 48, errors, 1));
       break;
     case 'image':
-      if (block.source !== 'app-group') {
-        errors.push(`${at}.source must be "app-group" in v0`);
-      }
-      if (typeof block.path !== 'string' || !/^[A-Za-z0-9._-]+$/.test(block.path)) {
-        errors.push(`${at}.path must be a plain filename inside the app group`);
+      if (typeof block.uri !== 'string' || !block.uri.startsWith('file://')) {
+        errors.push(`${at}.uri must be an absolute file:// URI`);
       }
       if (block.height !== undefined) {
         if (!Number.isInteger(block.height) || block.height < 24 || block.height > 120) {

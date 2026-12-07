@@ -247,6 +247,14 @@
             }
             return wrap;
           }
+          case "image": {
+            const wrap = el("div", "image");
+            wrap.style.height = (block.height ?? 64) + "px";
+            wrap.style.borderRadius = "8px";
+            wrap.style.background = "#1a1a1e";
+            wrap.title = String(block.uri ?? "");
+            return wrap;
+          }
           case "divider":
             return el("div", "divider");
           default:
