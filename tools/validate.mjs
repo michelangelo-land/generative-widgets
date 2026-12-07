@@ -121,6 +121,9 @@ export function validate(spec) {
   if (spec.accent !== undefined && (typeof spec.accent !== 'string' || !/^#[0-9A-Fa-f]{6}$/.test(spec.accent))) {
     errors.push('accent must be #RRGGBB');
   }
+  if (spec.link !== undefined && (typeof spec.link !== 'string' || !spec.link.startsWith('michelangelo://'))) {
+    errors.push('link must be a michelangelo:// URI');
+  }
   if (!Array.isArray(spec.blocks) || spec.blocks.length < 1 || spec.blocks.length > 8) {
     errors.push('blocks must have 1–8 entries');
   } else {

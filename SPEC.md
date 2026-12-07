@@ -20,6 +20,7 @@ The spec is a JSON document (≤ 2 KB serialized) that describes one widget scre
 | `title` | string | yes      | 1–24 characters, plain text |
 | `theme` | string | no       | `system` (default), `dark`, `light` |
 | `accent`| string | no       | `#RRGGBB`; the renderer may ignore it for accessibility |
+| `link`  | string | no       | `michelangelo://…` opened on tap; the renderer appends `source=widget` |
 | `blocks`| array  | yes      | 1–8 blocks, rendered top to bottom |
 
 Unknown top-level fields are ignored. Unknown block types are ignored (not fatal).
