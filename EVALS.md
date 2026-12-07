@@ -85,3 +85,13 @@ Hypothesis: if the app supplies the values, the model stops inventing them. Resu
 - Conclusion: do not let the model assemble the numeric part. The app builds the spec skeleton (primitive and exact values); the model writes the title and copy only.
 
 Next: the deterministic scaffolder plus the spec-driven renderer. More prompting is not the fix.
+
+## v4, deterministic skeleton + copy-only model (same day)
+
+Hypothesis: if the app builds the spec and the model only writes the title and one line, the output is always valid and the values are exact. Result: **5/5 valid, 4/4 exact values**, 380–494 ms, but **3/5 fell back to template copy**.
+
+- Model copy passed the quality gate only for water and spark; one of them repeated the intent verbatim.
+- Failure classes: it fills the 28-character line to the limit and truncates mid-word; it writes meta-language about the state ("your ring value is…").
+- Conclusion: ship the deterministic skeleton and a template copy; the model is optional flavor behind a quality gate. Never let it assemble values.
+
+Next: the renderer in the widget target.

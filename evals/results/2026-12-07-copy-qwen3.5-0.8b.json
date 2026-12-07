@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-07T16:26:09.057Z",
+  "model": "qwen3.5:0.8b",
+  "mode": "copy-only",
+  "host": "darwin arm64",
+  "runs": [
+    {
+      "id": "water",
+      "category": "utility",
+      "intent": "help me drink more water",
+      "state": {
+        "ring_value": 0.4,
+        "label": "8/20",
+        "unit": "glasses"
+      },
+      "latency_ms": 494,
+      "model_copy": {
+        "title": "Drink more water",
+        "line": "Help me drink more water"
+      },
+      "copy_issues": [],
+      "fallback": false,
+      "spec": {
+        "v": 0,
+        "title": "Drink more water",
+        "accent": "#256BC0",
+        "blocks": [
+          {
+            "type": "ring",
+            "value": 0.4,
+            "label": "8/20"
+          },
+          {
+            "type": "text",
+            "text": "Help me drink more water",
+            "style": "caption"
+          },
+          {
+            "type": "iconRow",
+            "icons": [
+              "drop.fill"
+            ]
+          }
+        ]
+      },
+      "valid": true,
+      "errors": [],
+      "values_ok": true
+    },
+    {
+      "id": "streak",
+      "category": "ritual",
+      "intent": "keep my 12 day streak alive",
+      "state": {
+        "metric_value": "12",
+        "unit": "days",
+        "label": "in a row"
+      },
+      "latency_ms": 447,
+      "model_copy": {
+        "title": "Keep your streak alive",
+        "line": "Maintain your daily count to"
+      },
+      "copy_issues": [
+        "line at limit",
+        "line looks truncated"
+      ],
+      "fallback": true,
+      "spec": {
+        "v": 0,
+        "title": "Streak",
+        "accent": "#256BC0",
+        "blocks": [
+          {
+            "type": "metric",
+            "value": "12",
+            "unit": "days",
+            "label": "in a row"
+          },
+          {
+            "type": "text",
+            "text": "12 days in a row",
+            "style": "caption"
+          },
+          {
+            "type": "iconRow",
+            "icons": [
+              "flame.fill"
+            ]
+          }
+        ]
+      },
+      "valid": true,
+      "errors": [],
+      "values_ok": true
+    },
+    {
+      "id": "progress",
+      "category": "status",
+      "intent": "show my progress toward 20 glasses today",
+      "state": {
+        "ring_value": 0.4,
+        "label": "8/20",
+        "unit": "glasses"
+      },
+      "latency_ms": 380,
+      "model_copy": {
+        "title": "How many glasses do you",
+        "line": "You have 8 out of 20 glasses"
+      },
+      "copy_issues": [
+        "line at limit"
+      ],
+      "fallback": true,
+      "spec": {
+        "v": 0,
+        "title": "Water",
+        "accent": "#256BC0",
+        "blocks": [
+          {
+            "type": "ring",
+            "value": 0.4,
+            "label": "8/20"
+          },
+          {
+            "type": "text",
+            "text": "8/20 glasses today",
+            "style": "caption"
+          },
+          {
+            "type": "iconRow",
+            "icons": [
+              "chart.bar.fill"
+            ]
+          }
+        ]
+      },
+      "valid": true,
+      "errors": [],
+      "values_ok": true
+    },
+    {
+      "id": "spark",
+      "category": "fun",
+      "intent": "one small idea to try today",
+      "state": {},
+      "latency_ms": 405,
+      "model_copy": {
+        "title": "Try one new idea",
+        "line": "Start with a simple concept"
+      },
+      "copy_issues": [],
+      "fallback": false,
+      "spec": {
+        "v": 0,
+        "title": "Try one new idea",
+        "accent": "#256BC0",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Start with a simple concept",
+            "style": "large"
+          },
+          {
+            "type": "iconRow",
+            "icons": [
+              "sparkles"
+            ]
+          }
+        ]
+      },
+      "valid": true,
+      "errors": [],
+      "values_ok": null
+    },
+    {
+      "id": "friday",
+      "category": "utility",
+      "intent": "count down to friday",
+      "state": {
+        "unit": "days",
+        "label": "until Friday",
+        "metric_value": "4"
+      },
+      "latency_ms": 410,
+      "model_copy": {
+        "title": "Counting down to Friday",
+        "line": "You have 4 days until the 15"
+      },
+      "copy_issues": [
+        "line at limit"
+      ],
+      "fallback": true,
+      "spec": {
+        "v": 0,
+        "title": "Friday",
+        "accent": "#256BC0",
+        "blocks": [
+          {
+            "type": "metric",
+            "value": "4",
+            "unit": "days",
+            "label": "until Friday"
+          },
+          {
+            "type": "text",
+            "text": "4 days to go",
+            "style": "caption"
+          },
+          {
+            "type": "iconRow",
+            "icons": [
+              "calendar"
+            ]
+          }
+        ]
+      },
+      "valid": true,
+      "errors": [],
+      "values_ok": true
+    }
+  ],
+  "valid": 5,
+  "values_ok": 4,
+  "values_checked": 4,
+  "fallbacks": 3,
+  "total": 5
+}

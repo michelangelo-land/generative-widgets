@@ -35,6 +35,8 @@ intent  ──▶  tiny model (app / App Intent)  ──▶  spec.json (≤ 2 KB
 - [`schema/widget-spec.v0.json`](schema/widget-spec.v0.json) — JSON Schema (draft 2020-12).
 - [`tools/validate.mjs`](tools/validate.mjs) — dependency-free validator that enforces the spec limits.
 - [`tools/smoke.mjs`](tools/smoke.mjs) — pilot harness: intent → spec on a local Ollama model.
+- [`tools/skeleton.mjs`](tools/skeleton.mjs) — deterministic spec skeleton: primitive and values from app state.
+- [`tools/copy.mjs`](tools/copy.mjs) — copy-only pilot: the model writes the title and one line, the app assembles.
 
 Run the validator:
 
