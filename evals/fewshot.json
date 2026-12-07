@@ -1,0 +1,43 @@
+{
+  "examples": [
+    {
+      "intent": "run 5 km this week",
+      "spec": {
+        "v": 0,
+        "title": "Run",
+        "accent": "#256BC0",
+        "blocks": [
+          { "type": "ring", "value": 0, "label": "0/5 km" },
+          { "type": "text", "text": "First run: 2 km", "style": "headline" },
+          { "type": "iconRow", "icons": ["bolt.fill"] }
+        ]
+      }
+    },
+    {
+      "intent": "read 20 pages every day",
+      "spec": {
+        "v": 0,
+        "title": "Reading",
+        "accent": "#FF8D28",
+        "blocks": [
+          { "type": "metric", "value": "0", "unit": "pages", "label": "today" },
+          { "type": "text", "text": "20 pages before bed", "style": "caption" },
+          { "type": "iconRow", "icons": ["checkmark.circle.fill"] }
+        ]
+      }
+    },
+    {
+      "intent": "one idea for dinner",
+      "spec": {
+        "v": 0,
+        "title": "Dinner",
+        "accent": "#256BC0",
+        "blocks": [
+          { "type": "text", "text": "Lentil soup with lemon", "style": "large" },
+          { "type": "text", "text": "25 minutes, one pot.", "style": "caption" },
+          { "type": "iconRow", "icons": ["sparkles"] }
+        ]
+      }
+    }
+  ]
+}

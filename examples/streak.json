@@ -1,12 +1,12 @@
 {
   "v": 0,
   "title": "Streak",
-  "accent": "#F59E0B",
+  "accent": "#FF8D28",
   "blocks": [
     { "type": "metric", "value": "12", "unit": "days", "label": "in a row" },
     {
       "type": "iconRow",
-      "icons": ["flame.fill", "flame.fill", "flame.fill", "flame"]
+      "icons": ["flame.fill", "flame.fill", "flame.fill", "flame.fill"]
     },
     {
       "type": "text",

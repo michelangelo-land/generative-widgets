@@ -56,3 +56,24 @@ The template fallback is the baseline: a fixed spec that always validates and al
 ## Failure gallery
 
 Keep one file per failure class: invalid JSON, wrong primitive, overflow, invented data, repetition. The gallery is the prompt-engineering backlog; it is more useful than the average score.
+
+## Pilot, 2026-12-07
+
+First smoke run: 5 pilot intents, `qwen3.5:0.8b` via Ollama on an M3 MacBook Air, constrained decoding against the JSON Schema, thinking disabled. Raw output: `evals/results/2026-12-07-qwen3.5-0.8b.json`.
+
+| Metric | Result |
+|---|---|
+| Schema validity | 5/5 |
+| Latency | 710–1,023 ms |
+| Icon allowlist | 0 violations |
+| Primitive fit | 3/5 after few-shot; `ring` never chosen |
+| Invented values | 2/5 (e.g. `1/20` glasses, `1 day` left) |
+
+Findings:
+
+1. **Constrained decoding buys validity, not sense.** Every output validated; several were semantically wrong.
+2. **One example becomes the template.** With a single example every spec copied its shape; three examples across different primitives improved primitive choice.
+3. **Numbers must not come from the model.** It invents values when the intent has none. The app must supply state (counts, dates, progress) and let the model write the copy.
+4. **Thinking must be off.** With thinking on, the 0.8B spent the whole token budget reasoning and returned an empty string.
+
+Next: a run where the app supplies the metric and ring values deterministically, then the renderer.

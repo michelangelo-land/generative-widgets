@@ -1,11 +1,11 @@
 {
   "v": 0,
   "title": "Today's spark",
-  "accent": "#A78BFA",
+  "accent": "#256BC0",
   "blocks": [
     {
       "type": "text",
-      "text": "Build a one-tap timer for tea",
+      "text": "Build a small timer for tea",
       "style": "large"
     },
     {

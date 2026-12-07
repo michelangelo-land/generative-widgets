@@ -1,0 +1,9 @@
+{
+  "pilot": [
+    { "id": "water", "category": "utility", "intent": "help me drink more water" },
+    { "id": "streak", "category": "ritual", "intent": "keep my 12 day streak alive" },
+    { "id": "progress", "category": "status", "intent": "show my progress toward 20 glasses today" },
+    { "id": "spark", "category": "fun", "intent": "one small idea to try today" },
+    { "id": "friday", "category": "utility", "intent": "count down to friday" }
+  ]
+}

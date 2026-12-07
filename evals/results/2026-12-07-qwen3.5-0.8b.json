@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-07T16:14:32.458Z",
+  "model": "qwen3.5:0.8b",
+  "host": "darwin arm64",
+  "runs": [
+    {
+      "id": "water",
+      "category": "utility",
+      "intent": "help me drink more water",
+      "latency_ms": 977,
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "spec": {
+        "v": 0,
+        "title": "Drink Water",
+        "accent": "#FF8D28",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Water is good for your body.",
+            "style": "caption"
+          },
+          {
+            "type": "iconRow",
+            "icons": [
+              "cup.and.saucer.fill"
+            ]
+          }
+        ]
+      },
+      "primitives": [
+        "text",
+        "iconRow"
+      ],
+      "icon_violations": []
+    },
+    {
+      "id": "streak",
+      "category": "ritual",
+      "intent": "keep my 12 day streak alive",
+      "latency_ms": 905,
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "spec": {
+        "v": 0,
+        "title": "Keep Streak",
+        "accent": "#FF8D28",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Stay consistent for 12 days!",
+            "style": "caption"
+          },
+          {
+            "type": "iconRow",
+            "icons": [
+              "checkmark.circle.fill"
+            ]
+          }
+        ]
+      },
+      "primitives": [
+        "text",
+        "iconRow"
+      ],
+      "icon_violations": []
+    },
+    {
+      "id": "progress",
+      "category": "status",
+      "intent": "show my progress toward 20 glasses today",
+      "latency_ms": 961,
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "spec": {
+        "v": 0,
+        "title": "Progress",
+        "accent": "#FF8D28",
+        "blocks": [
+          {
+            "type": "metric",
+            "value": "1/20",
+            "unit": "glasses",
+            "label": "today"
+          },
+          {
+            "type": "text",
+            "text": "20 glasses before bed",
+            "style": "caption"
+          },
+          {
+            "type": "iconRow",
+            "icons": [
+              "sparkles"
+            ]
+          }
+        ]
+      },
+      "primitives": [
+        "metric",
+        "text",
+        "iconRow"
+      ],
+      "icon_violations": []
+    },
+    {
+      "id": "spark",
+      "category": "fun",
+      "intent": "one small idea to try today",
+      "latency_ms": 710,
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "spec": {
+        "v": 0,
+        "title": "Idea",
+        "accent": "#FF8D28",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "One small idea to try today.",
+            "style": "large"
+          },
+          {
+            "type": "iconRow",
+            "icons": [
+              "sparkles"
+            ]
+          }
+        ]
+      },
+      "primitives": [
+        "text",
+        "iconRow"
+      ],
+      "icon_violations": []
+    },
+    {
+      "id": "friday",
+      "category": "utility",
+      "intent": "count down to friday",
+      "latency_ms": 932,
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "spec": {
+        "v": 0,
+        "title": "Count Down",
+        "accent": "#FF8D28",
+        "blocks": [
+          {
+            "type": "metric",
+            "value": "1",
+            "unit": "day",
+            "label": "tomorrow"
+          },
+          {
+            "type": "text",
+            "text": "Friday is coming soon!",
+            "style": "caption"
+          },
+          {
+            "type": "iconRow",
+            "icons": [
+              "calendar"
+            ]
+          }
+        ]
+      },
+      "primitives": [
+        "metric",
+        "text",
+        "iconRow"
+      ],
+      "icon_violations": []
+    }
+  ],
+  "valid": 5,
+  "total": 5
+}

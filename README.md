@@ -30,9 +30,11 @@ intent  ──▶  tiny model (app / App Intent)  ──▶  spec.json (≤ 2 KB
 
 - [`SPEC.md`](SPEC.md) — the v0 schema, rendering rules, limits and failure modes.
 - [`EVALS.md`](EVALS.md) — how to measure whether a model produces valid, useful widgets.
+- [`evals/`](evals) — pilot intents, few-shot examples and recorded results.
 - [`examples/`](examples) — sample specs.
 - [`schema/widget-spec.v0.json`](schema/widget-spec.v0.json) — JSON Schema (draft 2020-12).
 - [`tools/validate.mjs`](tools/validate.mjs) — dependency-free validator that enforces the spec limits.
+- [`tools/smoke.mjs`](tools/smoke.mjs) — pilot harness: intent → spec on a local Ollama model.
 
 Run the validator:
 
