@@ -1,0 +1,19 @@
+{
+  "v": 0,
+  "title": "Today's spark",
+  "accent": "#A78BFA",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Build a one-tap timer for tea",
+      "style": "large"
+    },
+    {
+      "type": "text",
+      "text": "Small enough to finish before lunch.",
+      "style": "caption"
+    },
+    { "type": "divider" },
+    { "type": "iconRow", "icons": ["timer", "cup.and.saucer.fill"] }
+  ]
+}

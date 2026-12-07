@@ -1,0 +1,18 @@
+{
+  "v": 0,
+  "title": "Water",
+  "theme": "dark",
+  "accent": "#38BDF8",
+  "blocks": [
+    { "type": "ring", "value": 0.4, "label": "8/20" },
+    { "type": "text", "text": "2 glasses to go", "style": "headline" },
+    {
+      "type": "list",
+      "items": [
+        { "text": "08:00", "trailing": "250 ml" },
+        { "text": "12:30", "trailing": "500 ml" },
+        { "text": "15:00", "trailing": "250 ml" }
+      ]
+    }
+  ]
+}
