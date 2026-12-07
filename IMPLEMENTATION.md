@@ -52,6 +52,10 @@ Measured on iOS 27 on an iPhone Duo simulator, with pixel values read from the s
 
 Therefore: paint the card with an inner full-bleed `Rectangle`, and tint the gauge explicitly. For widgets, choose colors at the renderer, not only in the container background.
 
+## Measuring taps
+
+Set `widgetURL('michelangelo://?source=widget')` on the widget's root view and listen for the URL in the app (`expo-linking`). The app logs a `widget.opened` event with `source: widget`. Verified on iOS 27: the event landed 0.4 s before `app.open` on the same tap, so widget-driven returns are countable without a proxy.
+
 ## Reference
 
 The first renderer was verified on the iPhone Duo simulator: the app published `{ title: "Library", blocks: [metric, text, iconRow] }` and the home-screen widget showed `30 apps`, `in your library`, and the latest project name. The screenshot stays out of this repository because it contains the account's own project names.
