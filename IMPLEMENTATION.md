@@ -42,6 +42,16 @@ Notes from the reference implementation shipping in Michelangelo Land. They desc
 - **Text must stay plain.** No HTML, no Markdown, no remote images: the extension has no WebView and the spec is data.
 - **Colors come from the app.** The prototype uses the app's `#0A0A0A` background and `#256BC0` accent. `#111114` is the brand canvas for public branded material, not for a widget sitting next to a `#0A0A0A` app: the seam is visible.
 
+## Colors
+
+Measured on iOS 27 on an iPhone Duo simulator, with pixel values read from the screenshot:
+
+- `containerBackground('#0A0A0A')` rendered around `#232323`–`#2A2A2A`: the system material lifts dark fills. A pure `#FF0000` container came out `255, 18, 18`, so the layer is blended, not replaced.
+- A full-bleed `Rectangle` with `foregroundStyle('#0A0A0A')` renders exactly `10, 10, 10`.
+- The default `Gauge` tint is the system blue `#0088FF`. Adding `tint('#256BC0')` renders exactly `37, 107, 192`.
+
+Therefore: paint the card with an inner full-bleed `Rectangle`, and tint the gauge explicitly. For widgets, choose colors at the renderer, not only in the container background.
+
 ## Reference
 
 The first renderer was verified on the iPhone Duo simulator: the app published `{ title: "Library", blocks: [metric, text, iconRow] }` and the home-screen widget showed `30 apps`, `in your library`, and the latest project name. The screenshot stays out of this repository because it contains the account's own project names.
