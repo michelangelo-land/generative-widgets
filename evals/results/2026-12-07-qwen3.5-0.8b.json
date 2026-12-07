@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-07T16:14:32.458Z",
+  "date": "2026-12-07T16:19:30.134Z",
   "model": "qwen3.5:0.8b",
   "host": "darwin arm64",
   "runs": [
@@ -7,18 +7,29 @@
       "id": "water",
       "category": "utility",
       "intent": "help me drink more water",
-      "latency_ms": 977,
+      "state": {
+        "ring_value": 0.4,
+        "label": "8/20",
+        "unit": "glasses"
+      },
+      "latency_ms": 1262,
       "valid": true,
       "errors": [],
       "warnings": [],
       "spec": {
         "v": 0,
-        "title": "Drink Water",
+        "title": "Drink",
         "accent": "#FF8D28",
         "blocks": [
           {
+            "type": "metric",
+            "value": "0",
+            "unit": "glasses",
+            "label": "today"
+          },
+          {
             "type": "text",
-            "text": "Water is good for your body.",
+            "text": "Need 8 glasses",
             "style": "caption"
           },
           {
@@ -30,48 +41,61 @@
         ]
       },
       "primitives": [
+        "metric",
         "text",
         "iconRow"
       ],
-      "icon_violations": []
+      "icon_violations": [],
+      "values_ok": false
     },
     {
       "id": "streak",
       "category": "ritual",
       "intent": "keep my 12 day streak alive",
-      "latency_ms": 905,
+      "state": {
+        "metric_value": "12",
+        "unit": "days",
+        "label": "in a row"
+      },
+      "latency_ms": 1055,
       "valid": true,
       "errors": [],
       "warnings": [],
       "spec": {
         "v": 0,
-        "title": "Keep Streak",
+        "title": "Keep Streak Alive",
         "accent": "#FF8D28",
         "blocks": [
           {
-            "type": "text",
-            "text": "Stay consistent for 12 days!",
-            "style": "caption"
+            "type": "metric",
+            "value": "12",
+            "unit": "days",
+            "label": "in a row"
           },
           {
-            "type": "iconRow",
-            "icons": [
-              "checkmark.circle.fill"
-            ]
+            "type": "text",
+            "text": "Stay consistent!",
+            "style": "caption"
           }
         ]
       },
       "primitives": [
-        "text",
-        "iconRow"
+        "metric",
+        "text"
       ],
-      "icon_violations": []
+      "icon_violations": [],
+      "values_ok": true
     },
     {
       "id": "progress",
       "category": "status",
       "intent": "show my progress toward 20 glasses today",
-      "latency_ms": 961,
+      "state": {
+        "ring_value": 0.4,
+        "label": "8/20",
+        "unit": "glasses"
+      },
+      "latency_ms": 955,
       "valid": true,
       "errors": [],
       "warnings": [],
@@ -82,13 +106,13 @@
         "blocks": [
           {
             "type": "metric",
-            "value": "1/20",
+            "value": "0.4",
             "unit": "glasses",
             "label": "today"
           },
           {
             "type": "text",
-            "text": "20 glasses before bed",
+            "text": "1 glass today",
             "style": "caption"
           },
           {
@@ -104,62 +128,61 @@
         "text",
         "iconRow"
       ],
-      "icon_violations": []
+      "icon_violations": [],
+      "values_ok": false
     },
     {
       "id": "spark",
       "category": "fun",
       "intent": "one small idea to try today",
-      "latency_ms": 710,
+      "state": {},
+      "latency_ms": 460,
       "valid": true,
       "errors": [],
       "warnings": [],
       "spec": {
         "v": 0,
-        "title": "Idea",
-        "accent": "#FF8D28",
+        "title": "Try Today",
         "blocks": [
           {
             "type": "text",
             "text": "One small idea to try today.",
-            "style": "large"
-          },
-          {
-            "type": "iconRow",
-            "icons": [
-              "sparkles"
-            ]
+            "style": "headline"
           }
         ]
       },
       "primitives": [
-        "text",
-        "iconRow"
+        "text"
       ],
-      "icon_violations": []
+      "icon_violations": [],
+      "values_ok": null
     },
     {
       "id": "friday",
       "category": "utility",
       "intent": "count down to friday",
-      "latency_ms": 932,
+      "state": {
+        "unit": "days",
+        "label": "until Friday",
+        "metric_value": "4"
+      },
+      "latency_ms": 931,
       "valid": true,
       "errors": [],
       "warnings": [],
       "spec": {
         "v": 0,
         "title": "Count Down",
-        "accent": "#FF8D28",
+        "accent": "#256BC0",
         "blocks": [
           {
-            "type": "metric",
-            "value": "1",
-            "unit": "day",
-            "label": "tomorrow"
+            "type": "ring",
+            "value": 0,
+            "label": "0/1 days"
           },
           {
             "type": "text",
-            "text": "Friday is coming soon!",
+            "text": "Today: 4 days until Friday",
             "style": "caption"
           },
           {
@@ -171,13 +194,16 @@
         ]
       },
       "primitives": [
-        "metric",
+        "ring",
         "text",
         "iconRow"
       ],
-      "icon_violations": []
+      "icon_violations": [],
+      "values_ok": false
     }
   ],
   "valid": 5,
+  "values_ok": 1,
+  "values_checked": 4,
   "total": 5
 }

@@ -76,4 +76,12 @@ Findings:
 3. **Numbers must not come from the model.** It invents values when the intent has none. The app must supply state (counts, dates, progress) and let the model write the copy.
 4. **Thinking must be off.** With thinking on, the 0.8B spent the whole token budget reasoning and returned an empty string.
 
-Next: a run where the app supplies the metric and ring values deterministically, then the renderer.
+## v3, app-supplied state (same day)
+
+Hypothesis: if the app supplies the values, the model stops inventing them. Result: 5/5 valid, but only **1/4 exact values**.
+
+- The model copied `metric_value` when the shape matched (`12 days in a row`).
+- With `ring_value` it still invented a metric or a zero ring: water became `0 glasses`, progress `0.4 glasses`, Friday `0/1 days`.
+- Conclusion: do not let the model assemble the numeric part. The app builds the spec skeleton (primitive and exact values); the model writes the title and copy only.
+
+Next: the deterministic scaffolder plus the spec-driven renderer. More prompting is not the fix.

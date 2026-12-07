@@ -1,9 +1,34 @@
 {
   "pilot": [
-    { "id": "water", "category": "utility", "intent": "help me drink more water" },
-    { "id": "streak", "category": "ritual", "intent": "keep my 12 day streak alive" },
-    { "id": "progress", "category": "status", "intent": "show my progress toward 20 glasses today" },
-    { "id": "spark", "category": "fun", "intent": "one small idea to try today" },
-    { "id": "friday", "category": "utility", "intent": "count down to friday" }
+    {
+      "id": "water",
+      "category": "utility",
+      "intent": "help me drink more water",
+      "state": { "ring_value": 0.4, "label": "8/20", "unit": "glasses" }
+    },
+    {
+      "id": "streak",
+      "category": "ritual",
+      "intent": "keep my 12 day streak alive",
+      "state": { "metric_value": "12", "unit": "days", "label": "in a row" }
+    },
+    {
+      "id": "progress",
+      "category": "status",
+      "intent": "show my progress toward 20 glasses today",
+      "state": { "ring_value": 0.4, "label": "8/20", "unit": "glasses" }
+    },
+    {
+      "id": "spark",
+      "category": "fun",
+      "intent": "one small idea to try today",
+      "state": {}
+    },
+    {
+      "id": "friday",
+      "category": "utility",
+      "intent": "count down to friday",
+      "state": { "days_until_friday": true, "unit": "days", "label": "until Friday" }
+    }
   ]
 }
