@@ -22,7 +22,7 @@ Rules:
 - 1 to 3 blocks, never more.
 - title max 24 characters.
 - State is authoritative: use its numbers exactly. Never compute, round or change them.
-- If State has ring_value, include a ring block with exactly that value and label.
+- If State has progress_value, include a ring block with exactly that value and label.
 - If State has metric_value, include a metric block with exactly value, unit and label.
 - If State is empty, use text blocks only; do not add metric or ring.
 - "iconRow" may only use these SF Symbols: drop.fill, flame.fill, checkmark.circle.fill, calendar, clock.fill, timer, cup.and.saucer.fill, chart.bar.fill, target, sparkles, bolt.fill, heart.fill.
@@ -61,9 +61,9 @@ function audit(spec, state) {
   const icons = blocks.flatMap((block) => (block?.type === 'iconRow' && Array.isArray(block.icons) ? block.icons : []));
 
   let values_ok = null;
-  if (state.ring_value !== undefined) {
-    const ring = blocks.find((block) => block?.type === 'ring');
-    values_ok = Boolean(ring) && ring.value === state.ring_value && ring.label === state.label;
+  if (state.progress_value !== undefined) {
+    const ring = blocks.find((block) => block?.type === 'progress');
+    values_ok = Boolean(ring) && ring.value === state.progress_value && ring.label === state.label;
   } else if (state.metric_value !== undefined) {
     const metric = blocks.find((block) => block?.type === 'metric');
     values_ok =

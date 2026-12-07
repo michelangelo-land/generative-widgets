@@ -127,9 +127,9 @@ async function writeCopy(intent, state) {
 
 function valuesExact(spec, state) {
   const blocks = spec.blocks;
-  if (state.ring_value !== undefined) {
-    const ring = blocks.find((block) => block.type === 'ring');
-    return Boolean(ring) && ring.value === state.ring_value && ring.label === state.label;
+  if (state.progress_value !== undefined) {
+    const ring = blocks.find((block) => block.type === 'progress');
+    return Boolean(ring) && ring.value === state.progress_value && ring.label === state.label;
   }
   if (state.metric_value !== undefined) {
     const metric = blocks.find((block) => block.type === 'metric');

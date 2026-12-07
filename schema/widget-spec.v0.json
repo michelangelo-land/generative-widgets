@@ -22,7 +22,7 @@
       "oneOf": [
         { "$ref": "#/$defs/text" },
         { "$ref": "#/$defs/metric" },
-        { "$ref": "#/$defs/ring" },
+        { "$ref": "#/$defs/progress" },
         { "$ref": "#/$defs/list" },
         { "$ref": "#/$defs/iconRow" },
         { "$ref": "#/$defs/image" },
@@ -50,12 +50,12 @@
         "label": { "type": "string", "maxLength": 20 }
       }
     },
-    "ring": {
+    "progress": {
       "type": "object",
       "required": ["type", "value"],
       "additionalProperties": false,
       "properties": {
-        "type": { "const": "ring" },
+        "type": { "const": "progress" },
         "value": { "type": "number", "minimum": 0, "maximum": 1 },
         "label": { "type": "string", "maxLength": 12 }
       }

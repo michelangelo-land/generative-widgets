@@ -11,8 +11,8 @@ const ICONS = {
 export function buildSkeleton(item, state) {
   const blocks = [];
 
-  if (state.ring_value !== undefined) {
-    blocks.push({ type: 'ring', value: state.ring_value, label: state.label });
+  if (state.progress_value !== undefined) {
+    blocks.push({ type: 'progress', value: state.progress_value, label: state.label });
   } else if (state.metric_value !== undefined) {
     blocks.push({
       type: 'metric',

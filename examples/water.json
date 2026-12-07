@@ -4,7 +4,7 @@
   "theme": "dark",
   "accent": "#256BC0",
   "blocks": [
-    { "type": "ring", "value": 0.4, "label": "8/20" },
+    { "type": "progress", "value": 0.4, "label": "8/20" },
     { "type": "text", "text": "2 glasses to go", "style": "headline" },
     {
       "type": "list",

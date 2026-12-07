@@ -59,6 +59,8 @@ Keep one file per failure class: invalid JSON, wrong primitive, overflow, invent
 
 ## Pilot, 2026-12-07
 
+> The pilot called this primitive `ring`; it is now `progress`.
+
 First smoke run: 5 pilot intents, `qwen3.5:0.8b` via Ollama on an M3 MacBook Air, constrained decoding against the JSON Schema, thinking disabled. Raw output: `evals/results/2026-12-07-qwen3.5-0.8b.json`.
 
 | Metric | Result |

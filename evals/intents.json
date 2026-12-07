@@ -4,7 +4,7 @@
       "id": "water",
       "category": "utility",
       "intent": "help me drink more water",
-      "state": { "ring_value": 0.4, "label": "8/20", "unit": "glasses" }
+      "state": { "progress_value": 0.4, "label": "8/20", "unit": "glasses" }
     },
     {
       "id": "streak",
@@ -16,7 +16,7 @@
       "id": "progress",
       "category": "status",
       "intent": "show my progress toward 20 glasses today",
-      "state": { "ring_value": 0.4, "label": "8/20", "unit": "glasses" }
+      "state": { "progress_value": 0.4, "label": "8/20", "unit": "glasses" }
     },
     {
       "id": "spark",

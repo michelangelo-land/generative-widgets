@@ -49,16 +49,16 @@ Every block has a `type`. All text is plain: no HTML, no Markdown, no control ch
 
 The renderer draws `value` at the largest available type size, with `unit` and `label` secondary.
 
-### `ring`
+### `progress`
 
 ```json
-{ "type": "ring", "value": 0.4, "label": "8/20" }
+{ "type": "progress", "value": 0.4, "label": "8/20" }
 ```
 
 - `value`: number, 0–1 (required)
 - `label`: 0–12 characters
 
-A ring is the only block allowed to animate. Values outside 0–1 are clamped.
+A progress bar is the only block allowed to animate. Values outside 0–1 are clamped.
 
 ### `list`
 

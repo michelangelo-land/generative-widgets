@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-07T16:26:09.057Z",
+  "date": "2026-12-07T16:59:18.890Z",
   "model": "qwen3.5:0.8b",
   "mode": "copy-only",
   "host": "darwin arm64",
@@ -9,14 +9,14 @@
       "category": "utility",
       "intent": "help me drink more water",
       "state": {
-        "ring_value": 0.4,
+        "progress_value": 0.4,
         "label": "8/20",
         "unit": "glasses"
       },
-      "latency_ms": 494,
+      "latency_ms": 1598,
       "model_copy": {
         "title": "Drink more water",
-        "line": "Help me drink more water"
+        "line": "Progress: 40% | Target: 20%"
       },
       "copy_issues": [],
       "fallback": false,
@@ -26,13 +26,13 @@
         "accent": "#256BC0",
         "blocks": [
           {
-            "type": "ring",
+            "type": "progress",
             "value": 0.4,
             "label": "8/20"
           },
           {
             "type": "text",
-            "text": "Help me drink more water",
+            "text": "Progress: 40% | Target: 20%",
             "style": "caption"
           },
           {
@@ -56,14 +56,13 @@
         "unit": "days",
         "label": "in a row"
       },
-      "latency_ms": 447,
+      "latency_ms": 371,
       "model_copy": {
         "title": "Keep your streak alive",
-        "line": "Maintain your daily count to"
+        "line": "Maintain your daily progress"
       },
       "copy_issues": [
-        "line at limit",
-        "line looks truncated"
+        "line at limit"
       ],
       "fallback": true,
       "spec": {
@@ -99,32 +98,30 @@
       "category": "status",
       "intent": "show my progress toward 20 glasses today",
       "state": {
-        "ring_value": 0.4,
+        "progress_value": 0.4,
         "label": "8/20",
         "unit": "glasses"
       },
-      "latency_ms": 380,
+      "latency_ms": 399,
       "model_copy": {
-        "title": "How many glasses do you",
-        "line": "You have 8 out of 20 glasses"
+        "title": "Progress toward 20 today",
+        "line": "You have made 8 of the 20."
       },
-      "copy_issues": [
-        "line at limit"
-      ],
-      "fallback": true,
+      "copy_issues": [],
+      "fallback": false,
       "spec": {
         "v": 0,
-        "title": "Water",
+        "title": "Progress toward 20 today",
         "accent": "#256BC0",
         "blocks": [
           {
-            "type": "ring",
+            "type": "progress",
             "value": 0.4,
             "label": "8/20"
           },
           {
             "type": "text",
-            "text": "8/20 glasses today",
+            "text": "You have made 8 of the 20.",
             "style": "caption"
           },
           {
@@ -144,10 +141,10 @@
       "category": "fun",
       "intent": "one small idea to try today",
       "state": {},
-      "latency_ms": 405,
+      "latency_ms": 397,
       "model_copy": {
         "title": "Try one new idea",
-        "line": "Start with a simple concept"
+        "line": "Start with a simple thought"
       },
       "copy_issues": [],
       "fallback": false,
@@ -158,7 +155,7 @@
         "blocks": [
           {
             "type": "text",
-            "text": "Start with a simple concept",
+            "text": "Start with a simple thought",
             "style": "large"
           },
           {
@@ -182,13 +179,13 @@
         "label": "until Friday",
         "metric_value": "4"
       },
-      "latency_ms": 410,
+      "latency_ms": 316,
       "model_copy": {
-        "title": "Counting down to Friday",
-        "line": "You have 4 days until the 15"
+        "title": "Counting down until the ",
+        "line": "4 days remain"
       },
       "copy_issues": [
-        "line at limit"
+        "title has edge spaces"
       ],
       "fallback": true,
       "spec": {
@@ -223,6 +220,6 @@
   "valid": 5,
   "values_ok": 4,
   "values_checked": 4,
-  "fallbacks": 3,
+  "fallbacks": 2,
   "total": 5
 }

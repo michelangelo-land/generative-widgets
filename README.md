@@ -15,7 +15,7 @@ intent  ──▶  tiny model (app / App Intent)  ──▶  spec.json (≤ 2 KB
 ```
 
 - **The model never runs inside the widget extension.** Extensions have a small memory budget and short execution windows. The model runs in the app process (or an App Intent / background task) and writes the spec to the shared App Group.
-- **The renderer is a fixed library of primitives** (`text`, `metric`, `list`, `ring`, `iconRow`, `image`, `divider`). The spec selects and fills them; it cannot draw arbitrary UI. That constraint is what makes native rendering possible and what keeps the surface safe.
+- **The renderer is a fixed library of primitives** (`text`, `metric`, `list`, `progress`, `iconRow`, `image`, `divider`). The spec selects and fills them; it cannot draw arbitrary UI. That constraint is what makes native rendering possible and what keeps the surface safe.
 - **Failure is explicit.** An invalid or low-confidence spec falls back to a template. A widget must never be blank.
 
 ## Why this is interesting

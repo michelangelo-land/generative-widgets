@@ -11,7 +11,7 @@ const THEMES = new Set(['system', 'dark', 'light']);
 const BLOCKS = new Set([
   'text',
   'metric',
-  'ring',
+  'progress',
   'list',
   'iconRow',
   'image',
@@ -58,7 +58,7 @@ function checkBlock(block, index, errors, warnings) {
       if (block.unit !== undefined) plain(block.unit, `${at}.unit`, 8, errors);
       if (block.label !== undefined) plain(block.label, `${at}.label`, 20, errors);
       break;
-    case 'ring':
+    case 'progress':
       if (typeof block.value !== 'number' || Number.isNaN(block.value)) {
         errors.push(`${at}.value must be a number`);
       } else if (block.value < 0 || block.value > 1) {
