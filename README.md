@@ -47,6 +47,8 @@ node tools/validate.mjs examples/*.json
 
 Status: **v0 draft**. A first reference renderer is running on a development branch of Michelangelo Land's `expo-widgets` target; [`IMPLEMENTATION.md`](IMPLEMENTATION.md) describes the wiring.
 
+Status and decision: v0 ships with a **deterministic spec builder and template copy**. The pilot (see [`EVALS.md`](EVALS.md)) showed that a 0.8B model produces valid specs but invents values and truncates copy; the model is an optional layer behind a quality gate, not a dependency. Numbers always come from the app.
+
 ## Non-goals
 
 - Arbitrary UI generated inside the widget.
