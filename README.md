@@ -30,6 +30,7 @@ intent  ──▶  tiny model (app / App Intent)  ──▶  spec.json (≤ 2 KB
 
 - [`SPEC.md`](SPEC.md) — the v0 schema, rendering rules, limits and failure modes.
 - [`EVALS.md`](EVALS.md) — how to measure whether a model produces valid, useful widgets.
+- [`IMPLEMENTATION.md`](IMPLEMENTATION.md) — wiring a spec-driven widget into a WidgetKit extension.
 - [`evals/`](evals) — pilot intents, few-shot examples and recorded results.
 - [`examples/`](examples) — sample specs.
 - [`schema/widget-spec.v0.json`](schema/widget-spec.v0.json) — JSON Schema (draft 2020-12).
@@ -44,7 +45,7 @@ Run the validator:
 node tools/validate.mjs examples/*.json
 ```
 
-Status: **v0 draft**. The reference renderer will be built in Michelangelo Land's `expo-widgets` target, where the widget component is serialized and evaluated inside the extension and props are pushed from the app with `updateSnapshot`.
+Status: **v0 draft**. A first reference renderer is running on a development branch of Michelangelo Land's `expo-widgets` target; [`IMPLEMENTATION.md`](IMPLEMENTATION.md) describes the wiring.
 
 ## Non-goals
 
