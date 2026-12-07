@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Generative Widgets — spec preview</title>
+    <style>
+      :root {
+        --canvas: #111114;
+        --card: #0a0a0a;
+        --ink: #fafafa;
+        --muted: #a1a1aa;
+        --track: #2a2a2a;
+        --accent: #256bc0;
+        --radius: 22px;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--canvas);
+        color: var(--ink);
+        font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      main { max-width: 980px; margin: 0 auto; padding: 40px 20px 80px; }
+      h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+      p.lede { margin: 0 0 28px; color: var(--muted); max-width: 640px; }
+      .controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 22px; }
+      select, textarea {
+        background: #1a1a1e;
+        color: var(--ink);
+        border: 1px solid #2c2c30;
+        border-radius: 10px;
+        padding: 8px 10px;
+        font: inherit;
+      }
+      select { min-width: 180px; }
+      .stage { display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; }
+      .phone {
+        background: linear-gradient(160deg, #1c1c21, #131316);
+        border: 1px solid #2c2c30;
+        border-radius: 28px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .phone-label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; text-align: center; }
+      .widget {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        overflow: hidden;
+      }
+      .widget.small { width: 170px; height: 170px; }
+      .widget.medium { width: 360px; height: 170px; }
+      .head { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; font-weight: 600; }
+      .head .mark { width: 12px; height: 12px; border-radius: 3px; background: var(--accent); }
+      .hairline { height: 1px; background: var(--track); margin-top: 4px; }
+      .blocks { display: flex; flex-direction: column; gap: 6px; justify-content: center; flex: 1; }
+      .text-large { font-size: 22px; font-weight: 600; line-height: 1.15; }
+      .text-headline { font-size: 15px; font-weight: 600; }
+      .text-caption { font-size: 12px; color: var(--ink); }
+      .text-footnote { font-size: 11px; color: var(--muted); }
+      .metric { display: flex; align-items: baseline; gap: 6px; }
+      .metric .value { font-size: 34px; font-weight: 600; letter-spacing: -0.02em; }
+      .metric .unit { font-size: 12px; }
+      .metric .label { font-size: 11px; color: var(--muted); }
+      .progress .track { height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; }
+      .progress .fill { height: 100%; border-radius: 999px; background: var(--accent); }
+      .progress .label { margin-top: 4px; font-size: 11px; color: var(--muted); }
+      .list { display: flex; flex-direction: column; gap: 3px; }
+      .list .row { display: flex; justify-content: space-between; font-size: 12px; }
+      .list .trailing { color: var(--muted); font-size: 11px; }
+      .icons { display: flex; gap: 5px; }
+      .icons .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+      .divider { height: 1px; background: var(--track); }
+      .empty { color: var(--muted); font-size: 12px; text-align: center; }
+      pre {
+        background: #17171b;
+        border: 1px solid #2c2c30;
+        border-radius: 12px;
+        padding: 14px;
+        overflow: auto;
+        font-size: 12px;
+        line-height: 1.5;
+        max-height: 320px;
+      }
+      textarea { width: 100%; min-height: 220px; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .error { color: #ff8d28; font-size: 12px; margin-top: 6px; }
+      .note { color: var(--muted); font-size: 11px; margin-top: 10px; }
+      @media (max-width: 720px) { .widget.medium { width: 100%; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Generative Widgets</h1>
+      <p class="lede">
+        A web preview of the spec. The real renderer is native SwiftUI inside a WidgetKit extension;
+        this page approximates the primitives so a spec can be inspected without a device.
+      </p>
+
+      <div class="controls">
+        <select id="pick" aria-label="Example spec"></select>
+        <span class="note" id="meta"></span>
+      </div>
+
+      <div class="stage">
+        <div class="phone">
+          <div class="widget small" id="small"></div>
+          <div class="phone-label">systemSmall</div>
+        </div>
+        <div class="phone">
+          <div class="widget medium" id="medium"></div>
+          <div class="phone-label">systemMedium</div>
+        </div>
+      </div>
+
+      <h2 style="font-size: 15px; margin: 34px 0 8px">Spec</h2>
+      <textarea id="editor" spellcheck="false" aria-label="Spec JSON"></textarea>
+      <div class="error" id="error" role="alert"></div>
+
+      <h2 style="font-size: 15px; margin: 26px 0 8px">Rendered spec</h2>
+      <pre id="json"></pre>
+    </main>
+
+    <script>
+      const EXAMPLES = [
+        {
+          name: "Water",
+          spec: {
+            v: 0,
+            title: "Water",
+            accent: "#256BC0",
+            blocks: [
+              { type: "progress", value: 0.4, label: "8/20" },
+              { type: "text", text: "Two glasses to go", style: "caption" },
+              { type: "list", items: [
+                { text: "08:00", trailing: "250 ml" },
+                { text: "12:30", trailing: "500 ml" },
+                { text: "15:00", trailing: "250 ml" }
+              ] }
+            ]
+          }
+        },
+        {
+          name: "Streak",
+          spec: {
+            v: 0,
+            title: "Streak",
+            accent: "#FF8D28",
+            blocks: [
+              { type: "metric", value: "12", unit: "days", label: "in a row" },
+              { type: "text", text: "One small app today keeps it alive", style: "caption" },
+              { type: "iconRow", icons: ["flame.fill"] }
+            ]
+          }
+        },
+        {
+          name: "Spark",
+          spec: {
+            v: 0,
+            title: "Today's spark",
+            accent: "#256BC0",
+            blocks: [
+              { type: "text", text: "Build a small timer for tea", style: "large" },
+              { type: "text", text: "Small enough to finish before lunch.", style: "caption" },
+              { type: "divider" },
+              { type: "iconRow", icons: ["timer", "cup.and.saucer.fill"] }
+            ]
+          }
+        }
+      ];
+
+      const pick = document.getElementById("pick");
+      const editor = document.getElementById("editor");
+      const error = document.getElementById("error");
+      const json = document.getElementById("json");
+      const meta = document.getElementById("meta");
+      const small = document.getElementById("small");
+      const medium = document.getElementById("medium");
+
+      for (const [index, example] of EXAMPLES.entries()) {
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = example.name;
+        pick.appendChild(option);
+      }
+      const custom = document.createElement("option");
+      custom.value = "custom";
+      custom.textContent = "Custom";
+      pick.appendChild(custom);
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function blockNode(block) {
+        if (!block || typeof block !== "object") return null;
+        switch (block.type) {
+          case "text": {
+            const style = ["large", "headline", "caption", "footnote"].includes(block.style)
+              ? block.style
+              : "headline";
+            return el("div", "text-" + style, String(block.text ?? ""));
+          }
+          case "metric": {
+            const wrap = el("div", "metric");
+            wrap.appendChild(el("span", "value", String(block.value ?? "")));
+            if (block.unit) wrap.appendChild(el("span", "unit", String(block.unit)));
+            if (block.label) wrap.appendChild(el("span", "label", String(block.label)));
+            return wrap;
+          }
+          case "progress": {
+            const wrap = el("div", "progress");
+            const track = el("div", "track");
+            const fill = el("div", "fill");
+            const value = Math.min(1, Math.max(0, Number(block.value) || 0));
+            fill.style.width = Math.round(value * 100) + "%";
+            track.appendChild(fill);
+            wrap.appendChild(track);
+            if (block.label) wrap.appendChild(el("div", "label", String(block.label)));
+            return wrap;
+          }
+          case "list": {
+            const wrap = el("div", "list");
+            for (const item of (block.items ?? []).slice(0, 5)) {
+              const row = el("div", "row");
+              row.appendChild(el("span", null, String(item.text ?? "")));
+              if (item.trailing) row.appendChild(el("span", "trailing", String(item.trailing)));
+              wrap.appendChild(row);
+            }
+            return wrap;
+          }
+          case "iconRow": {
+            const wrap = el("div", "icons");
+            for (const icon of (block.icons ?? []).slice(0, 6)) {
+              const dot = el("span", "dot");
+              dot.title = String(icon);
+              wrap.appendChild(dot);
+            }
+            return wrap;
+          }
+          case "divider":
+            return el("div", "divider");
+          default:
+            return null;
+        }
+      }
+
+      function renderWidget(container, spec, family) {
+        container.replaceChildren();
+        const head = el("div", "head");
+        if (family === "medium") head.appendChild(el("span", "mark"));
+        head.appendChild(el("span", null, String(spec.title ?? "Michelangelo")));
+        container.appendChild(head);
+        if (family === "medium") container.appendChild(el("div", "hairline"));
+
+        const blocks = el("div", "blocks");
+        const limit = family === "medium" ? 4 : 2;
+        for (const block of (spec.blocks ?? []).slice(0, limit)) {
+          const node = blockNode(block);
+          if (node) blocks.appendChild(node);
+        }
+        container.appendChild(blocks);
+      }
+
+      function check(spec) {
+        const errors = [];
+        if (!spec || typeof spec !== "object") errors.push("spec must be an object");
+        else {
+          if (spec.v !== 0) errors.push("v must be 0");
+          if (typeof spec.title !== "string" || spec.title.length < 1 || spec.title.length > 24) errors.push("title must be 1-24 characters");
+          if (!Array.isArray(spec.blocks) || spec.blocks.length < 1 || spec.blocks.length > 8) errors.push("blocks must have 1-8 entries");
+        }
+        return errors;
+      }
+
+      function render(spec, source) {
+        const errors = check(spec);
+        error.textContent = errors.join(" · ");
+        if (errors.length) return;
+        renderWidget(small, spec, "small");
+        renderWidget(medium, spec, "medium");
+        json.textContent = JSON.stringify(spec, null, 2);
+        const bytes = new Blob([JSON.stringify(spec)]).size;
+        meta.textContent = source + " · " + bytes + " bytes";
+      }
+
+      pick.addEventListener("change", () => {
+        if (pick.value === "custom") return;
+        const spec = EXAMPLES[Number(pick.value)].spec;
+        editor.value = JSON.stringify(spec, null, 2);
+        render(spec, "example");
+      });
+
+      editor.addEventListener("input", () => {
+        try {
+          const spec = JSON.parse(editor.value);
+          pick.value = "custom";
+          render(spec, "custom");
+        } catch (cause) {
+          error.textContent = cause.message;
+        }
+      });
+
+      const first = EXAMPLES[0].spec;
+      editor.value = JSON.stringify(first, null, 2);
+      render(first, "example");
+    </script>
+  </body>
+</html>

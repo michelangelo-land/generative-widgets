@@ -31,6 +31,7 @@ intent  ──▶  tiny model (app / App Intent)  ──▶  spec.json (≤ 2 KB
 - [`SPEC.md`](SPEC.md) — the v0 schema, rendering rules, limits and failure modes.
 - [`EVALS.md`](EVALS.md) — how to measure whether a model produces valid, useful widgets.
 - [`CASE-STUDY.md`](CASE-STUDY.md) — the experiment end to end: the bet, the numbers, the traps.
+- [`demo.html`](demo.html) — dependency-free web preview of a spec in the small and medium families.
 - [`IMPLEMENTATION.md`](IMPLEMENTATION.md) — wiring a spec-driven widget into a WidgetKit extension.
 - [`evals/`](evals) — pilot intents, few-shot examples and recorded results.
 - [`examples/`](examples) — sample specs.
